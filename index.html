@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Apple Pencil Pro + iPad Pro - интерактивная методичка</title>
+<style>
+:root{
+  --bg:#050507;
+  --panel:rgba(255,255,255,.055);
+  --panel2:rgba(255,255,255,.085);
+  --border:rgba(255,255,255,.13);
+  --text:#f7f7fb;
+  --muted:#a7a7b4;
+  --accent:#7dd3fc;
+  --accent2:#c084fc;
+  --accent3:#86efac;
+  --danger:#fb7185;
+  --shadow:0 24px 70px rgba(0,0,0,.45);
+  --radius:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+   radial-gradient(circle at 12% -5%, rgba(125,211,252,.12), transparent 28rem),
+   radial-gradient(circle at 94% 8%, rgba(192,132,252,.12), transparent 30rem),
+   var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+button{font:inherit}
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:99;background:rgba(255,255,255,.05)}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));box-shadow:0 0 18px var(--accent)}
+.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+.hero{padding:84px 0 40px;min-height:86vh;display:grid;place-items:center}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;width:100%}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#d8d8e2;margin-bottom:18px}
+h1{font-size:clamp(46px,7vw,92px);line-height:.93;letter-spacing:-.065em;margin:0 0 24px;max-width:800px}
+.gradient{background:linear-gradient(105deg,#fff 0%,#a9e4ff 35%,#d6b3ff 67%,#a7f3d0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2vw,24px);line-height:1.45;color:#c7c7d1;max-width:720px;margin:0 0 28px}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{border:1px solid var(--border);background:rgba(255,255,255,.05);padding:9px 12px;border-radius:999px;color:#e7e7ef;font-size:13px;backdrop-filter:blur(18px)}
+.hero-art{position:relative;min-height:520px;border:1px solid var(--border);border-radius:42px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));box-shadow:var(--shadow);overflow:hidden}
+.hero-art:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.2),transparent 65%);left:-120px;top:-120px;filter:blur(8px)}
+.ipad{position:absolute;width:72%;aspect-ratio:4/3;border-radius:30px;left:13%;top:22%;background:#0b0b10;border:8px solid #23232b;box-shadow:0 24px 60px rgba(0,0,0,.55);transform:perspective(1000px) rotateX(7deg) rotateY(-7deg)}
+.ipad-screen{position:absolute;inset:3px;border-radius:20px;background:linear-gradient(145deg,#10131b,#0a0a0f 62%);overflow:hidden}
+.ipad-screen:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 62% 42%,rgba(192,132,252,.16),transparent 22%),radial-gradient(circle at 30% 60%,rgba(125,211,252,.13),transparent 22%)}
+.pencil{position:absolute;width:73%;height:24px;border-radius:14px;background:linear-gradient(#fff,#dcdce3);box-shadow:0 10px 30px rgba(0,0,0,.28);transform:rotate(-24deg);left:27%;top:50%;transform-origin:72% 50%;animation:pencilFloat 3.7s ease-in-out infinite;z-index:4}
+.pencil:before{content:"";position:absolute;left:-26px;top:2px;width:30px;height:20px;clip-path:polygon(100% 0,100% 100%,0 50%);background:linear-gradient(90deg,#6b6b73,#efeff3)}
+.pencil:after{content:" Pencil Pro";position:absolute;right:36px;top:3px;font-size:11px;color:#65656b;letter-spacing:.02em}
+@keyframes pencilFloat{0%,100%{transform:rotate(-24deg) translateY(0)}50%{transform:rotate(-21deg) translateY(-17px)}}
+.orbit{position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;animation:spin 12s linear infinite}
+.o1{width:350px;height:350px;right:-120px;bottom:-140px}.o2{width:250px;height:250px;right:-70px;bottom:-90px;animation-direction:reverse;animation-duration:8s}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding:56px 0;scroll-margin-top:26px}
+.section-head{display:flex;gap:24px;justify-content:space-between;align-items:end;margin-bottom:24px}
+.section-head h2{font-size:clamp(34px,5vw,62px);letter-spacing:-.045em;line-height:1;margin:0}
+.section-head p{color:var(--muted);max-width:600px;line-height:1.55;margin:0}
+.sticky-nav{position:sticky;top:12px;z-index:50;padding:0 0 18px;pointer-events:none}
+.nav-inner{pointer-events:auto;display:flex;gap:8px;overflow:auto;padding:8px;border:1px solid var(--border);background:rgba(8,8,12,.72);backdrop-filter:blur(26px) saturate(140%);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.24)}
+.nav-inner a{white-space:nowrap;text-decoration:none;color:#c9c9d4;padding:9px 12px;border-radius:12px;font-size:13px}
+.nav-inner a:hover{background:rgba(255,255,255,.08);color:#fff}
+.model-switch{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.model-switch button{border:1px solid var(--border);background:transparent;color:#cfcfda;border-radius:14px;padding:10px 14px;cursor:pointer}
+.model-switch button.active{background:#fff;color:#08080b;border-color:#fff}
+.notice{margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(125,211,252,.08);border:1px solid rgba(125,211,252,.24);color:#d9f3ff;font-size:14px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{grid-column:span 4;border:1px solid var(--border);background:linear-gradient(150deg,var(--panel2),var(--panel));border-radius:var(--radius);padding:22px;min-height:230px;box-shadow:0 12px 40px rgba(0,0,0,.18);overflow:hidden;position:relative}
+.card.wide{grid-column:span 6}.card.full{grid-column:1/-1}.card.tall{min-height:350px}
+.card h3{font-size:22px;letter-spacing:-.025em;margin:0 0 8px}.card p{color:#b7b7c3;line-height:1.55;margin:0}.card small{color:#8f8f9e}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.demo{height:150px;margin:12px -4px 2px;display:grid;place-items:center;position:relative}
+.demo svg{width:100%;height:100%;overflow:visible}
+.feature-only{transition:opacity .2s,filter .2s}
+body[data-model="usb"] .only-pro, body[data-model="gen2"] .only-pro{opacity:.28;filter:grayscale(1)}
+body[data-model="usb"] .only-pressure{opacity:.28;filter:grayscale(1)}
+body[data-model="usb"] .only-double{opacity:.28;filter:grayscale(1)}
+.dim-note{display:none;margin-top:12px;color:#ffced6;font-size:12px}
+body[data-model="usb"] .only-pro .dim-note, body[data-model="gen2"] .only-pro .dim-note, body[data-model="usb"] .only-pressure .dim-note, body[data-model="usb"] .only-double .dim-note{display:block}
+.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:18px}
+.table th,.table td{padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.085);text-align:left;vertical-align:top}
+.table th{color:#fff;font-size:13px}.table td{color:#b9b9c5;font-size:13px}.yes{color:#9ef0b9}.no{color:#ff9cad}.maybe{color:#ffd48d}
+.steps{display:grid;gap:10px;margin-top:16px}.step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px;border-radius:16px;background:rgba(255,255,255,.04)}
+.num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.09);font-weight:700}.step b{display:block;margin:1px 0 4px}.step span{color:#aaaab7;font-size:14px;line-height:1.45}
+.tip{padding:14px 16px;border-radius:16px;border-left:3px solid var(--accent3);background:rgba(134,239,172,.065);margin-top:14px;color:#d7f8e2;font-size:14px;line-height:1.5}
+.warn{border-left-color:#fbbf24;background:rgba(251,191,36,.06);color:#ffe8ad}
+.practice{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.practice div{padding:16px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.035)}.practice b{display:block;margin-bottom:7px}.practice span{font-size:13px;line-height:1.45;color:#aaaab7}
+.check{display:flex;gap:9px;align-items:flex-start;margin:9px 0;color:#c5c5d0}.check i{width:18px;height:18px;border:1px solid rgba(255,255,255,.25);border-radius:6px;display:inline-grid;place-items:center;font-style:normal;flex:0 0 auto;margin-top:1px;cursor:pointer}.check i.done{background:#fff;color:#000}.check i.done:after{content:"✓";font-size:12px;font-weight:800}
+.callout{border:1px solid rgba(192,132,252,.28);background:linear-gradient(130deg,rgba(192,132,252,.11),rgba(125,211,252,.06));border-radius:28px;padding:24px}.callout h3{font-size:28px;margin:0 0 10px}.callout p{margin:0;color:#c6c6d1;line-height:1.55}
+.app-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.app{padding:16px;border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.035)}.app strong{display:block;margin-bottom:6px}.app span{font-size:13px;color:#aaaab7;line-height:1.45}
+.shortcuts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.shortcut{display:flex;justify-content:space-between;gap:16px;padding:13px 14px;border-radius:15px;background:rgba(255,255,255,.045)}.shortcut span:last-child{color:#a9a9b6;text-align:right}
+footer{padding:70px 0 90px;color:#9292a0;font-size:13px;line-height:1.55}.sources a{display:block;color:#b9dfff;margin:7px 0;word-break:break-all}
+.reveal{opacity:0;transform:translateY(16px);transition:.55s ease}.reveal.in{opacity:1;transform:none}
+.pulse-dot{animation:pulse 1.45s ease-out infinite;transform-origin:center}@keyframes pulse{0%{opacity:1;transform:scale(.75)}100%{opacity:0;transform:scale(1.8)}}
+.tapbar{animation:tap 1.7s ease-in-out infinite;transform-origin:center}@keyframes tap{0%,48%,100%{transform:scaleY(1)}58%{transform:scaleY(.74)}68%{transform:scaleY(1)}76%{transform:scaleY(.78)}86%{transform:scaleY(1)}}
+.roll{animation:roll 2.4s ease-in-out infinite;transform-origin:50% 50%}@keyframes roll{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(28deg)}}
+.hoverpen{animation:hoverPen 2.3s ease-in-out infinite}@keyframes hoverPen{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.pressline{stroke-dasharray:210;stroke-dashoffset:210;animation:drawline 2.4s ease-in-out infinite}@keyframes drawline{0%{stroke-dashoffset:210;stroke-width:2}65%{stroke-dashoffset:0;stroke-width:11}100%{stroke-dashoffset:0;stroke-width:2}}
+.shade{animation:shade 2.4s ease-in-out infinite;transform-origin:50% 80%}@keyframes shade{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(-28deg)}}
+.scratch{stroke-dasharray:180;stroke-dashoffset:180;animation:scratch 2.2s ease-in-out infinite}@keyframes scratch{0%,18%{stroke-dashoffset:180;opacity:1}65%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:0;opacity:.08}}
+.swipe{animation:swipe 2.6s ease-in-out infinite}@keyframes swipe{0%,18%{transform:translate(0,0);opacity:0}28%{opacity:1}70%{transform:translate(80px,-75px);opacity:1}88%,100%{transform:translate(80px,-75px);opacity:0}}
+.note-pop{animation:notePop 2.6s ease-in-out infinite;transform-origin:100% 100%}@keyframes notePop{0%,35%{transform:scale(.2);opacity:0}68%,88%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{min-height:420px}.card,.card.wide{grid-column:span 6}.practice,.app-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.wrap{width:min(100% - 20px,1180px)}.hero{padding-top:54px}.hero-art{min-height:340px}.card,.card.wide{grid-column:1/-1}.section-head{display:block}.section-head p{margin-top:12px}.practice,.app-row,.shortcuts{grid-template-columns:1fr}.nav-inner{border-radius:15px}.card{padding:18px;border-radius:22px}h1{font-size:50px}.pencil:after{content:""}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body data-model="pro">
+<div class="progress"><i id="progress"></i></div>
+
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Интерактивная методичка • iPadOS 26</div>
+      <h1>Раскрой <span class="gradient">Apple Pencil</span> на 100%</h1>
+      <p class="lead">Полное практическое руководство для Apple Pencil Pro на iPad Pro: от первых настроек до рукописных конспектов, рисования, Scribble, Math Notes, PDF, быстрых жестов и связки с Mac.</p>
+      <div class="badges"><span class="badge">Apple Pencil Pro</span><span class="badge">iPad Pro M4/M5</span><span class="badge">Notes + Freeform</span><span class="badge">Math Notes</span><span class="badge">Markup + PDF</span></div>
+      <div class="model-switch" aria-label="Выбор модели Apple Pencil">
+        <button class="active" data-model-btn="pro">Apple Pencil Pro</button>
+        <button data-model-btn="usb">Apple Pencil USB-C</button>
+        <button data-model-btn="gen2">Apple Pencil 2</button>
+      </div>
+      <div class="notice" id="modelNotice">Режим: <b>Apple Pencil Pro</b>. Это основной вариант для iPad Pro M5. Все карточки активны.</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="ipad"><div class="ipad-screen"></div></div>
+      <div class="pencil"></div><div class="orbit o1"></div><div class="orbit o2"></div>
+    </div>
+  </div>
+</header>
+
+<div class="sticky-nav wrap"><nav class="nav-inner">
+<a href="#start">Старт</a><a href="#gestures">Жесты Pencil Pro</a><a href="#writing">Письмо и Scribble</a><a href="#notes">Конспекты</a><a href="#draw">Рисование</a><a href="#math">Math Notes</a><a href="#docs">PDF и документы</a><a href="#ecosystem">Экосистема</a><a href="#cheat">Шпаргалка</a>
+</nav></div>
+
+<main>
+<section id="start" class="wrap reveal">
+  <div class="section-head"><h2>1. Первые 5 минут</h2><p>Чтобы Pencil ощущался как часть iPad, сначала включи системные функции. Apple Pencil Pro магнитно подключается и заряжается на длинной грани совместимого iPad.</p></div>
+  <div class="grid">
+    <article class="card wide tall">
+      <div class="kicker">Подключение</div><h3>Примагнить - и готово</h3><p>Приложи Pencil Pro к магнитной площадке на длинной стороне iPad. Он спарится по Bluetooth и начнёт заряжаться.</p>
+      <div class="demo">
+        <svg viewBox="0 0 420 160" role="img" aria-label="Анимация магнитного подключения Pencil">
+          <rect x="70" y="47" width="270" height="72" rx="18" fill="#11131a" stroke="#343744" stroke-width="5"/>
+          <rect x="86" y="60" width="238" height="46" rx="10" fill="#090a0e"/>
+          <g class="hoverpen"><rect x="120" y="18" width="180" height="17" rx="8.5" fill="#f1f1f4"/><polygon points="120,18 101,26.5 120,35" fill="#b6b6bd"/></g>
+          <circle class="pulse-dot" cx="210" cy="43" r="18" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="tip">Полезно: если Pencil перестал спариваться, сними чехол, примагнить его снова и дай около минуты зарядиться перед повторной попыткой.</div>
+    </article>
+    <article class="card wide tall">
+      <div class="kicker">Настройки</div><h3>Включи максимум возможностей</h3>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><b>Настройки → Apple Pencil</b><span>Проверь Double Tap, Squeeze, Haptics, Hover и Scribble.</span></div></div>
+        <div class="step"><div class="num">2</div><div><b>Squeeze</b><span>Для начала поставь «Показать палитру инструментов». Это самый универсальный вариант.</span></div></div>
+        <div class="step"><div class="num">3</div><div><b>Double Tap</b><span>Удобный стартовый вариант - переключение текущего инструмента и ластика.</span></div></div>
+        <div class="step"><div class="num">4</div><div><b>Универсальный доступ → Apple Pencil</b><span>Можно изменить силу сжатия и скорость распознавания двойного касания.</span></div></div>
+      </div>
+    </article>
+    <article class="card full">
+      <div class="kicker">Что умеют модели</div><h3>Не все Apple Pencil одинаковые</h3>
+      <div style="overflow:auto;margin-top:12px"><table class="table">
+        <thead><tr><th>Функция</th><th>Pencil Pro</th><th>Pencil USB-C</th><th>Pencil 2</th></tr></thead>
+        <tbody>
+          <tr><td>Точный ввод, низкая задержка, наклон</td><td class="yes">Да</td><td class="yes">Да</td><td class="yes">Да</td></tr>
+          <tr><td>Чувствительность к силе нажима</td><td class="yes">Да</td><td class="no">Нет</td><td class="yes">Да</td></tr>
+          <tr><td>Double Tap</td><td class="yes">Да</td><td class="no">Нет</td><td class="yes">Да</td></tr>
+          <tr><td>Squeeze + тактильный отклик</td><td class="yes">Да</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+          <tr><td>Barrel Roll</td><td class="yes">Да</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+          <tr><td>Find My</td><td class="yes">Да</td><td class="no">Нет</td><td class="no">Нет</td></tr>
+          <tr><td>Hover</td><td class="yes">Да на совместимых iPad</td><td class="yes">Да на iPad Pro M4/M5</td><td class="yes">На отдельных iPad Pro</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tip">Для iPad Pro M5 совместимы Apple Pencil Pro и Apple Pencil (USB-C). Apple Pencil 2 здесь показан только для сравнения и с iPad Pro M5 не совместим.</div>
+    </article>
+  </div>
+</section>
+
+<section id="gestures" class="wrap reveal">
+  <div class="section-head"><h2>2. Жесты Apple Pencil Pro</h2><p>Это то, что сильнее всего отличает Pencil Pro от обычного стилуса. Ниже - физические жесты и то, как они ощущаются в работе.</p></div>
+  <div class="grid">
+    <article class="card only-pro feature-only"><div class="kicker">Squeeze</div><h3>Сожми корпус</h3><p>Сжатие может открыть палитру инструментов или выполнить назначенное действие, например Undo, если приложение поддерживает его.</p>
+      <div class="demo"><svg viewBox="0 0 330 150"><rect class="tapbar" x="70" y="62" width="190" height="24" rx="12" fill="#f2f2f5"/><path d="M105 45 C130 30 160 30 185 45" fill="none" stroke="#7dd3fc" stroke-width="3"/><path d="M225 104 C200 120 170 120 145 104" fill="none" stroke="#c084fc" stroke-width="3"/><circle class="pulse-dot" cx="165" cy="74" r="30" fill="none" stroke="#86efac" stroke-width="2"/></svg></div>
+      <div class="dim-note">Этой функции нет у выбранной модели.</div></article>
+    <article class="card only-double feature-only"><div class="kicker">Double Tap</div><h3>Дважды коснись корпуса</h3><p>Быстро меняет инструмент. В Notes удобно переключать перо ↔ ластик или текущий ↔ предыдущий.</p>
+      <div class="demo"><svg viewBox="0 0 330 150"><rect x="70" y="64" width="190" height="22" rx="11" fill="#f3f3f5"/><circle class="pulse-dot" cx="180" cy="75" r="25" fill="none" stroke="#7dd3fc" stroke-width="3"/><circle class="pulse-dot" cx="180" cy="75" r="13" fill="none" stroke="#c084fc" stroke-width="3" style="animation-delay:.35s"/></svg></div>
+      <div class="dim-note">Этой функции нет у выбранной модели.</div></article>
+    <article class="card only-pro feature-only"><div class="kicker">Barrel Roll</div><h3>Поверни Pencil пальцами</h3><p>Поворот корпуса меняет ориентацию пера. Особенно заметно на маркере и каллиграфическом/перьевом инструменте.</p>
+      <div class="demo"><svg viewBox="0 0 330 150"><g class="roll"><rect x="72" y="65" width="186" height="20" rx="10" fill="#f2f2f4"/><polygon points="72,65 52,75 72,85" fill="#b9b9c1"/></g><ellipse cx="165" cy="116" rx="46" ry="11" fill="rgba(192,132,252,.34)" transform="rotate(-18 165 116)"/></svg></div>
+      <div class="dim-note">Этой функции нет у выбранной модели.</div></article>
+    <article class="card"><div class="kicker">Hover</div><h3>Наведи, не касаясь</h3><p>Держи наконечник до 12 мм над экраном. iPad показывает будущую точку касания, форму инструмента и в некоторых интерфейсах подсвечивает контролы.</p>
+      <div class="demo"><svg viewBox="0 0 330 150"><line x1="55" y1="116" x2="275" y2="116" stroke="#3a3a46" stroke-width="4"/><g class="hoverpen"><rect x="108" y="46" width="125" height="18" rx="9" fill="#f2f2f4" transform="rotate(-16 170 55)"/><circle cx="158" cy="101" r="8" fill="#7dd3fc"/><circle class="pulse-dot" cx="158" cy="101" r="18" fill="none" stroke="#7dd3fc" stroke-width="2"/></g></svg></div></article>
+    <article class="card only-pressure feature-only"><div class="kicker">Pressure</div><h3>Нажим = характер линии</h3><p>Сильнее нажимаешь - линия может становиться темнее или толще, в зависимости от инструмента и приложения.</p>
+      <div class="demo"><svg viewBox="0 0 330 150"><path class="pressline" d="M50 100 C110 35 220 40 280 100" fill="none" stroke="#86efac" stroke-linecap="round"/></svg></div><div class="dim-note">У Apple Pencil USB-C нет чувствительности к силе нажима.</div></article>
+    <article class="card"><div class="kicker">Tilt</div><h3>Наклон = штриховка</h3><p>Наклони Pencil, как обычный карандаш. Многие кисти расширяют пятно и дают естественную штриховку.</p>
+      <div class="demo"><svg viewBox="0 0 330 150"><g class="shade"><rect x="138" y="26" width="18" height="92" rx="9" fill="#f3f3f5"/><polygon points="138,110 156,110 147,132" fill="#aaaab2"/></g><ellipse cx="186" cy="120" rx="63" ry="12" fill="rgba(125,211,252,.23)"/></svg></div></article>
+  </div>
+</section>
+
+<section id="writing" class="wrap reveal">
+  <div class="section-head"><h2>3. Письмо: рукопись и обычный текст</h2><p>На iPad есть два принципиально разных режима: хранить текст как рукопись и писать от руки так, чтобы iPad сразу превращал это в печатный текст.</p></div>
+  <div class="grid">
+    <article class="card wide tall"><div class="kicker">Режим A</div><h3>Настоящая рукопись</h3><p>Открой Notes или Freeform и просто начни писать Pencil. Текст останется рукописным, но система умеет выделять его, перемещать, копировать, исправлять и делать более аккуратным.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><b>Пиши свободно</b><span>Не пытайся писать «для распознавания». Smart Script сохраняет твой почерк, но может сделать его ровнее и читаемее.</span></div></div>
+        <div class="step"><div class="num">2</div><div><b>Выделяй как текст</b><span>Двойное касание - слово, тройное - предложение; лассо - произвольная область.</span></div></div>
+        <div class="step"><div class="num">3</div><div><b>Refine</b><span>После выделения можно применить улучшение почерка, сохраняя общий стиль.</span></div></div>
+      </div>
+    </article>
+    <article class="card wide tall"><div class="kicker">Режим B</div><h3>Scribble: от руки → печатный текст</h3><p>Выбери инструмент Scribble/Handwriting и пиши прямо в текстовом поле. iPad преобразует рукопись в обычный редактируемый текст.</p>
+      <div class="demo"><svg viewBox="0 0 430 160"><text x="36" y="90" font-size="34" fill="#8e8e9b" font-family="cursive">Привет, iPad</text><path class="scratch" d="M35 72 L210 100 M45 95 L220 68 M60 65 L210 104" stroke="#fb7185" stroke-width="4" fill="none" stroke-linecap="round"/><text x="270" y="88" font-size="28" fill="#fff">Привет</text><path d="M236 82 L257 82" stroke="#7dd3fc" stroke-width="3" marker-end="url(#a)"/><defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#7dd3fc"/></marker></defs></svg></div>
+      <div class="tip">В iPadOS 26 Scribble официально поддерживает русский язык. Если распознавание идёт не на том языке, проверь добавленные клавиатуры и порядок предпочитаемых языков в Настройки → Основные → Язык и регион.</div>
+    </article>
+    <article class="card"><div class="kicker">Жест Scribble</div><h3>Зачеркни слово</h3><p>Быстро «заштрихуй» слово Pencil - Scribble удалит его.</p><div class="demo"><svg viewBox="0 0 330 150"><text x="73" y="83" font-size="30" fill="#ddd">ошибка</text><path class="scratch" d="M66 61 L222 91 M78 94 L225 58 M72 74 L215 102" stroke="#fb7185" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div></article>
+    <article class="card"><div class="kicker">Жест Scribble</div><h3>Вертикальная черта</h3><p>Проведи вертикальную линию между буквами, чтобы разделить или соединить текст.</p><div class="demo"><svg viewBox="0 0 330 150"><text x="80" y="85" font-size="30" fill="#ddd">ApplePencil</text><line x1="164" y1="47" x2="164" y2="103" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/></svg></div></article>
+    <article class="card"><div class="kicker">Жест Scribble</div><h3>Обведи или подчеркни</h3><p>Обведи слово или подчеркни его, чтобы выделить и получить меню редактирования.</p><div class="demo"><svg viewBox="0 0 330 150"><text x="83" y="83" font-size="30" fill="#ddd">важно</text><ellipse cx="158" cy="73" rx="81" ry="35" fill="none" stroke="#c084fc" stroke-width="3" stroke-dasharray="7 6"/></svg></div></article>
+  </div>
+</section>
+
+<section id="notes" class="wrap reveal">
+  <div class="section-head"><h2>4. Конспекты без хаоса</h2><p>Если цель - учёба, лекции и разбор задач, Apple Pencil раскрывается лучше всего, когда у тебя есть стабильная система страницы.</p></div>
+  <div class="grid">
+    <article class="card wide"><div class="kicker">Мой рекомендуемый шаблон</div><h3>Трёхслойный конспект</h3>
+      <div class="steps">
+        <div class="step"><div class="num">A</div><div><b>Чёрный/белый тонкий pen</b><span>Основной текст и формулы. Один стабильный размер пера.</span></div></div>
+        <div class="step"><div class="num">B</div><div><b>Один акцентный цвет</b><span>Определения, формулы, выводы. Не раскрашивай всё подряд.</span></div></div>
+        <div class="step"><div class="num">C</div><div><b>Highlighter</b><span>Только для смыслового слоя. Barrel Roll позволяет естественно менять угол широкого маркера.</span></div></div>
+      </div>
+    </article>
+    <article class="card wide"><div class="kicker">Smart Script</div><h3>Почерк можно «почистить»</h3><p>В Notes рукопись можно сделать более ровной и читаемой, исправлять орфографию, перемещать как текст и вставлять печатный текст так, чтобы он выглядел как твой почерк, если функция доступна для языка.</p>
+      <div class="tip">Лучший сценарий: пиши быстро на лекции, а после выдели ключевые абзацы и применяй Refine только там, где действительно трудно читать.</div>
+    </article>
+    <article class="card"><div class="kicker">Фигуры</div><h3>Ровная геометрия</h3><p>Нарисуй линию, окружность, стрелку или другую поддерживаемую форму и задержи Pencil в конце штриха - Markup может «защёлкнуть» её в аккуратную Smart Shape.</p></article>
+    <article class="card"><div class="kicker">Quick Note</div><h3>Заметка из угла</h3><p>Проведи Apple Pencil вверх от правого нижнего угла - откроется Quick Note. Действие углов можно переназначить в настройках Notes.</p>
+      <div class="demo"><svg viewBox="0 0 330 150"><path d="M48 126 H286 V28" fill="none" stroke="#3c3c49" stroke-width="5" stroke-linecap="round"/><circle class="swipe" cx="45" cy="123" r="8" fill="#7dd3fc"/><rect class="note-pop" x="168" y="48" width="100" height="72" rx="12" fill="rgba(255,255,255,.12)" stroke="#c084fc"/></svg></div></article>
+    <article class="card"><div class="kicker">Lock Screen</div><h3>Коснись экраном Pencil</h3><p>На поддерживаемых конфигурациях можно начать новую заметку прямо с экрана блокировки, коснувшись его Apple Pencil. Результат сохраняется в Notes.</p></article>
+  </div>
+</section>
+
+<section id="draw" class="wrap reveal">
+  <div class="section-head"><h2>5. Рисование: контроль кисти</h2><p>Три физические переменные - сила нажима, наклон и поворот Pencil Pro - позволяют работать почти как реальным инструментом. Но конкретная кисть должна поддерживать соответствующий параметр.</p></div>
+  <div class="grid">
+    <article class="card wide tall"><div class="kicker">Мини-тренировка на 7 минут</div><h3>Научись чувствовать Pencil</h3>
+      <div class="practice"><div><b>1 мин</b><span>20 прямых линий с одинаковой скоростью.</span></div><div><b>2 мин</b><span>Линии от едва заметной до максимально плотной за один штрих.</span></div><div><b>2 мин</b><span>Штриховка плоским наклоном корпуса.</span></div><div><b>2 мин</b><span>Широкая кисть + Barrel Roll, вращай Pencil во время штриха.</span></div></div>
+      <div class="tip">Не зажимай Pencil слишком сильно. Для точности важнее стабильная кисть руки и одинаковая скорость движения, чем сильный физический нажим.</div>
+    </article>
+    <article class="card wide tall"><div class="kicker">Палитра</div><h3>Squeeze вместо охоты за кнопками</h3><p>В поддерживаемых приложениях сжатие Pencil Pro вызывает палитру рядом с наконечником. Это позволяет не уводить взгляд от холста.</p>
+      <div class="steps"><div class="step"><div class="num">✦</div><div><b>Кисть</b><span>Меняй инструмент в контексте рисунка.</span></div></div><div class="step"><div class="num">↔</div><div><b>Толщина</b><span>Подстрой размер штриха, не перенося руку к краю экрана.</span></div></div><div class="step"><div class="num">●</div><div><b>Цвет</b><span>Выбирай цвет через системную палитру, если приложение её использует.</span></div></div></div>
+    </article>
+    <article class="card full"><div class="kicker">Приложения</div><h3>Где рисовать</h3><div class="app-row"><div class="app"><strong>Notes</strong><span>Скетчи внутри заметок, схемы, текст + рисунок.</span></div><div class="app"><strong>Freeform</strong><span>Бесконечный холст, схемы, интеллект-карты, совместная работа.</span></div><div class="app"><strong>Procreate / Affinity и др.</strong><span>Профессиональная работа. Поддержка Squeeze, Barrel Roll и Haptics зависит от конкретного приложения и версии.</span></div></div></article>
+  </div>
+</section>
+
+<section id="math" class="wrap reveal">
+  <div class="section-head"><h2>6. Math Notes - суперсила для учёбы</h2><p>В Calculator и Notes можно писать математические выражения Pencil, получать результаты, работать с переменными и строить графики. В iPadOS 26 Math Notes умеет в том числе 3D-графики для уравнений с тремя переменными.</p></div>
+  <div class="grid">
+    <article class="card wide"><div class="kicker">Пример</div><h3>Пиши как на бумаге</h3><div class="demo"><svg viewBox="0 0 460 160"><text x="50" y="70" font-size="34" fill="#fff" font-family="cursive">x = 5</text><text x="50" y="120" font-size="34" fill="#fff" font-family="cursive">2x + 3 =</text><text x="280" y="120" font-size="38" fill="#86efac">13</text><path d="M242 105 L265 105" stroke="#7dd3fc" stroke-width="3"/></svg></div><p>Объяви переменную выше, затем используй её ниже. Результаты могут обновляться автоматически.</p></article>
+    <article class="card wide"><div class="kicker">Hover</div><h3>Меняй число как ползунок</h3><p>В Math Notes наведи Pencil на число. Для некоторых значений появляется scrubber - проведи влево/вправо, и зависимые результаты и графики обновятся.</p><div class="tip">Это особенно удобно, когда изучаешь влияние параметров функции без постоянного переписывания выражения.</div></article>
+    <article class="card"><div class="kicker">2D</div><h3>Графики функций</h3><p>Напиши уравнение с двумя переменными и вставь график. Изменяй выражение - график перестраивается.</p></article>
+    <article class="card"><div class="kicker">3D</div><h3>Три переменные</h3><p>В iPadOS 26 можно писать уравнения вида z = f(x,y) и создавать трёхмерный график прямо в Math Notes.</p></article>
+    <article class="card"><div class="kicker">Notes</div><h3>Математика в обычной заметке</h3><p>Формулы можно писать и внутри Notes. Добавь знак «=», чтобы система предложила результат, если выражение распознано.</p></article>
+  </div>
+</section>
+
+<section id="docs" class="wrap reveal">
+  <div class="section-head"><h2>7. PDF, скриншоты, подписи</h2><p>Pencil особенно полезен там, где обычно пришлось бы печатать документ или делать пометки мышью.</p></div>
+  <div class="grid">
+    <article class="card"><div class="kicker">Скриншот</div><h3>Смахни из нижнего угла</h3><p>Проведи Pencil вверх из нижнего левого угла - сразу получишь скриншот и Markup. В зависимости от настроек углов жест можно переназначить.</p>
+      <div class="demo"><svg viewBox="0 0 330 150"><path d="M40 128 H290 V25" fill="none" stroke="#3c3c49" stroke-width="5"/><circle class="swipe" cx="42" cy="126" r="8" fill="#c084fc"/></svg></div></article>
+    <article class="card"><div class="kicker">PDF</div><h3>Аннотации прямо по документу</h3><p>Открой PDF в Notes/Files или поддерживаемом приложении, включи Markup и пиши поверх страниц, выделяй маркером, рисуй стрелки и схемы.</p></article>
+    <article class="card"><div class="kicker">Подпись</div><h3>Создай свою подпись</h3><p>Markup → «+» → Add Signature. Подпиши Pencil один раз, затем вставляй сохранённую подпись в формы и документы.</p></article>
+    <article class="card wide"><div class="kicker">Страницы Apple</div><h3>Pages, Numbers, Keynote</h3><p>Apple Pencil можно использовать для рукописи, рисунков, Scribble и аннотаций. В некоторых приложениях можно переключить поведение Pencil с «рисовать» на «выбирать и прокручивать».</p></article>
+    <article class="card wide"><div class="kicker">Journal</div><h3>Дневник на iPadOS 26</h3><p>В Journal на iPad можно писать записи своим почерком, добавлять рисунки прямо в поток текста и сочетать Pencil с фото и другим содержимым дневника.</p></article>
+  </div>
+</section>
+
+<section id="ecosystem" class="wrap reveal">
+  <div class="section-head"><h2>8. Экосистема iPad + Mac</h2><p>Apple Pencil не обязан жить только внутри iPad. В связке с Mac он превращает iPad в чувствительный графический экран.</p></div>
+  <div class="grid">
+    <article class="card wide"><div class="kicker">Sidecar</div><h3>iPad как второй экран Mac</h3><p>Включи Sidecar и используй iPad как дополнительный дисплей Mac. Pencil может выбирать элементы интерфейса и рисовать в совместимых Mac-приложениях через экран iPad.</p><div class="tip">Для дизайна и ретуши это один из самых полезных сценариев, если тебе не нужен отдельный графический планшет.</div></article>
+    <article class="card wide"><div class="kicker">iCloud</div><h3>Конспект продолжает жить на всех устройствах</h3><p>Notes и Freeform синхронизируются через iCloud. Пишешь на iPad Pencil - читаешь, ищешь и дополняешь на iPhone или Mac.</p></article>
+    <article class="card"><div class="kicker">Find My</div><h3>Найти Pencil Pro</h3><p>Добавь Pencil Pro в Find My: Devices → «+» → Apple Pencil. При поиске iPad/iPhone покажет, становится ли Pencil ближе.</p></article>
+    <article class="card"><div class="kicker">Freeform</div><h3>Доска для проектов</h3><p>Собирай фото, PDF, ссылки, текст, рукопись и схемы на одном бесконечном холсте. Удобно для курсовых, проектов и мозгового штурма.</p></article>
+    <article class="card"><div class="kicker">Image Wand</div><h3>Эскиз → изображение</h3><p>При доступной Apple Intelligence можно набросать эскиз Pencil в Notes и использовать Image Wand для генеративного преобразования.</p></article>
+  </div>
+</section>
+
+<section id="cheat" class="wrap reveal">
+  <div class="section-head"><h2>9. Шпаргалка на каждый день</h2><p>Это набор действий, которые стоит довести до автоматизма. Нажимай на квадратики - прогресс сохранится в браузере этого устройства.</p></div>
+  <div class="grid">
+    <article class="card wide"><div class="kicker">Жесты</div><h3>Довести до мышечной памяти</h3>
+      <div class="check"><i data-check="1"></i><span>Squeeze - открыть палитру инструментов.</span></div>
+      <div class="check"><i data-check="2"></i><span>Double Tap - инструмент ↔ ластик / предыдущий.</span></div>
+      <div class="check"><i data-check="3"></i><span>Barrel Roll - менять угол широкого наконечника.</span></div>
+      <div class="check"><i data-check="4"></i><span>Hover - сначала навести, потом поставить точный штрих.</span></div>
+      <div class="check"><i data-check="5"></i><span>Нижний правый угол - Quick Note.</span></div>
+      <div class="check"><i data-check="6"></i><span>Нижний левый угол - screenshot + Markup.</span></div>
+    </article>
+    <article class="card wide"><div class="kicker">Письмо</div><h3>Пять суперприёмов</h3>
+      <div class="check"><i data-check="7"></i><span>Scribble: зачеркнуть слово = удалить.</span></div>
+      <div class="check"><i data-check="8"></i><span>Вертикальная черта = разделить/соединить.</span></div>
+      <div class="check"><i data-check="9"></i><span>Обвести/подчеркнуть = выделить текст.</span></div>
+      <div class="check"><i data-check="10"></i><span>Двойное касание по рукописи = слово; тройное = предложение.</span></div>
+      <div class="check"><i data-check="11"></i><span>Лассо + Refine = привести плохой почерк в порядок.</span></div>
+    </article>
+    <article class="card full"><div class="callout"><h3>Стартовый пресет Apple Pencil Pro</h3><p><b>Squeeze:</b> Tool Palette. &nbsp; <b>Double Tap:</b> Current Tool ↔ Eraser. &nbsp; <b>Haptics:</b> On. &nbsp; <b>Hover:</b> On. &nbsp; <b>Scribble:</b> On. &nbsp; <b>Right corner:</b> Quick Note. &nbsp; <b>Left corner:</b> Screenshot.</p></div>
+      <div class="shortcuts"><div class="shortcut"><span>Рисование</span><span>Pressure + Tilt + Barrel Roll</span></div><div class="shortcut"><span>Лекции</span><span>Notes + Smart Script + Quick Note</span></div><div class="shortcut"><span>Математика</span><span>Math Notes + Hover scrubber</span></div><div class="shortcut"><span>Документы</span><span>Markup + PDF + Signature</span></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="callout"><h3>Идеальный способ освоить Pencil за 3 дня</h3><p><b>День 1:</b> только Notes - письмо, Scribble, выделение, ластик, Quick Note. <b>День 2:</b> Freeform - схемы, фигуры, давление, наклон, Barrel Roll. <b>День 3:</b> PDF + Math Notes + Sidecar. После этого Pencil перестаёт быть «ручкой для экрана» и становится системным инструментом.</p></div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div><b>Актуальность:</b> методичка собрана под iPadOS 26 и ориентирована на Apple Pencil Pro + iPad Pro M4/M5. Конкретное поведение отдельных жестов зависит от приложения, языка системы и настроек.</div>
+  <div class="sources" style="margin-top:20px"><b>Основные официальные источники Apple:</b>
+    <a href="https://support.apple.com/guide/ipad/draw-with-apple-pencil-ipadc55b6c7a/ipados">Draw with Apple Pencil on iPad</a>
+    <a href="https://support.apple.com/guide/ipad/enter-text-with-scribble-ipad355ab2a7/ipados">Enter text with Scribble on iPad</a>
+    <a href="https://support.apple.com/guide/ipad/add-drawings-and-handwriting-ipada87a6078/ipados">Add drawings and handwriting in Notes</a>
+    <a href="https://support.apple.com/guide/ipad/solve-math-with-math-notes-ipadeb38d0f8/ipados">Solve math with Math Notes</a>
+    <a href="https://support.apple.com/guide/ipad/use-quick-notes-ipad5d91fd88/ipados">Use Quick Notes on iPad</a>
+    <a href="https://support.apple.com/guide/ipad/mark-a-screenshot-apple-pencil-ipade3455d1c/ipados">Take and mark up a screenshot with Apple Pencil</a>
+    <a href="https://support.apple.com/guide/ipad/pair-and-charge-apple-pencil-pro-ipada6b9b799/ipados">Pair and charge Apple Pencil Pro</a>
+    <a href="https://support.apple.com/guide/ipad/locate-a-device-ipad445ff36d/ipados">Locate Apple Pencil Pro in Find My</a>
+  </div>
+</footer>
+
+<script>
+const progress=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement; const max=h.scrollHeight-innerHeight; progress.style.width=(max?scrollY/max*100:0)+'%'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const notice=document.getElementById('modelNotice');
+const texts={
+ pro:'Режим: <b>Apple Pencil Pro</b>. Это основной вариант для iPad Pro M5. Все карточки активны.',
+ usb:'Режим: <b>Apple Pencil USB-C</b>. Карточки без поддерживаемой аппаратной функции приглушены. У этой модели нет силы нажима, Double Tap, Squeeze, Barrel Roll, Haptics и Find My.',
+ gen2:'Режим: <b>Apple Pencil 2</b>. Есть сила нажима, наклон и Double Tap, но нет Squeeze, Barrel Roll, Haptics и Find My.'
+};
+document.querySelectorAll('[data-model-btn]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-model-btn]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ document.body.dataset.model=btn.dataset.modelBtn;notice.innerHTML=texts[btn.dataset.modelBtn];
+}));
+const saved=JSON.parse(localStorage.getItem('pencilChecks')||'{}');
+document.querySelectorAll('[data-check]').forEach(c=>{if(saved[c.dataset.check])c.classList.add('done');c.addEventListener('click',()=>{c.classList.toggle('done');saved[c.dataset.check]=c.classList.contains('done');localStorage.setItem('pencilChecks',JSON.stringify(saved))})});
+</script>
+</body>
+</html>
